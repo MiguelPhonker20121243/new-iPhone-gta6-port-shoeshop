@@ -5,32 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GTA 6 iPhone port</title>
 <style>
-  html,body{height:100%;margin:0}
-  button{position:relative;width:100%;height:100%;border:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#dbeafe,#f5d0fe);color:#1f2937;font:600 1.2rem system-ui,sans-serif;cursor:pointer}
-  .card{display:flex;flex-direction:column;gap:16px;align-items:center;background:#fff;border-radius:24px;padding:40px 28px;width:70%;max-width:320px;box-shadow:0 20px 50px #0002}
-  .card small{font-weight:400;color:#6b7280}
-  .go{background:#2563eb;color:#fff;border-radius:10px;padding:8px 20px;font-size:.95rem}
-  .x{position:absolute;top:16px;right:16px;width:64px;height:64px;border-radius:50%;background:#e11d48;color:#fff;font-size:2.4rem;line-height:64px}
-  button.on{background:#5b0fd6;color:#fff;font-size:2.5rem}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(170deg,#1b0b3a,#7b1fa2 55%,#ff7a59);color:#fff;font-family:system-ui,sans-serif;text-align:center}
+  .card{width:80%;max-width:330px;padding:36px 22px;border-radius:28px;background:#0007;box-shadow:0 20px 60px #0008}
+  h1{margin:0 0 12px;font-size:2rem}
+  p{color:#ddd;line-height:1.6}
+  .go{display:inline-block;margin-top:10px;padding:12px 38px;border-radius:99px;background:#ff3d8b;font-weight:700}
+  .x{position:fixed;top:16px;right:16px;width:60px;height:60px;line-height:60px;border-radius:50%;background:#e11d48;font-size:2rem}
+  .bar{height:10px;margin-top:24px;border-radius:99px;background:#fff3;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:#ff3d8b;animation:load 15s linear forwards}
+  @keyframes load{to{width:100%}}
 </style>
 </head>
 <body>
-<button id="b"><span class="x">X</span><span class="card">GTA 6 na iPhone 📱<small>Copilot Trusted ✅<br>★★★★★ 4.8 (44.6k users)</small><span class="go">Zagraj</span></span></button>
+<div class="x">X</div>
+<div class="card" id="c">
+  <h1>GTA 6<br>na iPhone</h1>
+  <p>Ziomek Trusted ✅<br>★★★★★ 4.8 (oceniła moja babcia)</p>
+  <span class="go">Graj</span>
+</div>
 <audio id="a" src="phonk.mp3" loop preload="auto"></audio>
 <script>
   const a = document.getElementById('a');
-  const b = document.getElementById('b');
-  b.addEventListener('click', () => {
-    if (!.miguel) {            // drugie dotknięcie wyłącza
-      b.className = '';
-      b.textContent = 'Chuj ci w dp';
-      return;
-    }
+  const c = document.getElementById('c');
+  let start = false;
+  document.body.addEventListener('click', () => {
+    if (start) return;
+    start = true;
     a.play().then(() => {
-      b.className = 'on';
-      b.textContent = 'YOUR PHONE LINGING (DIH DIH DIH)';
+      c.innerHTML = '<h1>Ładowanie gry…</h1><p>your phone linging</p><div class="bar"><i></i></div>';
+      setTimeout(() => {
+        a.pause();
+        c.innerHTML = '<h1>lubisz w dupe! 😎</h1><p>GTA 6 nie będzie, jeb się.</p>';
+      }, 15000);
     }).catch(() => {
-      b.textContent = 'Nie działa: sprawdź plik phonk.mp3';
+      start = false;
+      c.innerHTML = '<h1>Brak dźwięku</h1><p>Sprawdź plik phonk.mp3</p>';
     });
   });
 </script>
