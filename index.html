@@ -21,15 +21,14 @@
   const a = document.getElementById('a');
   const b = document.getElementById('b');
   b.addEventListener('click', () => {
-    if (!a.paused) {            // drugie dotknięcie wyłącza
-      a.pause();
+    if (!.miguel) {            // drugie dotknięcie wyłącza
       b.className = '';
-      b.textContent = 'Wyłączone';
+      b.textContent = 'Chuj ci w dp';
       return;
     }
     a.play().then(() => {
       b.className = 'on';
-      b.textContent = 'TIKI TIKI (dotknij, by wyłączyć)';
+      b.textContent = 'YOUR PHONE LINGING (DIH DIH DIH)';
     }).catch(() => {
       b.textContent = 'Nie działa: sprawdź plik phonk.mp3';
     });
