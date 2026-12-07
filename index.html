@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA 6 iPhone port</title>
+<style>
+  html,body{height:100%;margin:0}
+  button{position:relative;width:100%;height:100%;border:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#dbeafe,#f5d0fe);color:#1f2937;font:600 1.2rem system-ui,sans-serif;cursor:pointer}
+  .card{display:flex;flex-direction:column;gap:16px;align-items:center;background:#fff;border-radius:24px;padding:40px 28px;width:70%;max-width:320px;box-shadow:0 20px 50px #0002}
+  .card small{font-weight:400;color:#6b7280}
+  .go{background:#2563eb;color:#fff;border-radius:10px;padding:8px 20px;font-size:.95rem}
+  .x{position:absolute;top:16px;right:16px;width:64px;height:64px;border-radius:50%;background:#e11d48;color:#fff;font-size:2.4rem;line-height:64px}
+  button.on{background:#5b0fd6;color:#fff;font-size:2.5rem}
+</style>
+</head>
+<body>
+<button id="b"><span class="x">X</span><span class="card">GTA 6 na iPhone 📱<small>Copilot Trusted ✅<br>★★★★★ 4.8 (44.6k users)</small><span class="go">Zagraj</span></span></button>
+<audio id="a" src="phonk.mp3" loop preload="auto"></audio>
+<script>
+  const a = document.getElementById('a');
+  const b = document.getElementById('b');
+  b.addEventListener('click', () => {
+    if (!a.paused) {            // drugie dotknięcie wyłącza
+      a.pause();
+      b.className = '';
+      b.textContent = 'Wyłączone';
+      return;
+    }
+    a.play().then(() => {
+      b.className = 'on';
+      b.textContent = 'TIKI TIKI (dotknij, by wyłączyć)';
+    }).catch(() => {
+      b.textContent = 'Nie działa: sprawdź plik phonk.mp3';
+    });
+  });
+</script>
+</body>
+</html>
